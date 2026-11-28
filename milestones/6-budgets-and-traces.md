@@ -8,7 +8,7 @@ Lessons: [Rate limiting by cost: budget the whole request](https://atomicly.dev/
 
 A trial user gets 50 cents of model calls a day. One of them, with 20 cents already spent, sends three questions at once from three browser tabs. Each request checks the spend, calls the model, then records the cost, so all three pass the check before any of them records anything. What has to happen in the same step as the check, so the third request's check counts the first two?
 
-Then a deploy doubled the assistant's cost, and every request still returned `200`. The dashboard added up only the costs from usage, so a call whose stream broke before its usage arrived showed no cost.
+Then a deploy doubled the assistant's cost, and every request still returned `200`. The dashboard added up only the costs from usage, so a call whose stream broke before its usage arrived didn't show a cost.
 
 ## What you build
 
@@ -50,7 +50,7 @@ Then a deploy doubled the assistant's cost, and every request still returned `20
 - When three calls arrive at once, only the calls that fit reach the model.
 - `settle` charges the actual cost in place of the reservation. Missing usage, `null`, keeps the reservation as the charge, because the provider may have billed the call. A real `0` charges `0`.
 - A second `settle` of the same id, or of an id `reserve` never returned, charges nothing.
-- `callWithBudget` makes no call that doesn't fit. It charges every call it makes: the cost of its usage, or its reservation when the usage is missing.
+- `callWithBudget` only makes calls that fit. It charges every call it makes: the cost of its usage, or its reservation when the usage is missing.
 - The two sums in `traceTotals` stay apart, and only model spans cost anything. A trace without model spans gives `{ fromUsage: 0, estimated: 0 }`.
 
 The budget lives in memory, in one Node process. With several processes, keep the totals in PostgreSQL, as the end of section 3 of [Rate limiting by cost](https://atomicly.dev/lessons/ai-service-budgets) shows.
@@ -71,7 +71,7 @@ These checks use the fake model in `src/lib/fake-model.mjs`, where each call cos
 - lets only the calls that fit reach the model when three arrive at once
 - settles to the usage, or keeps the reservation when usage never arrives
 - charges nothing more for a settle sent twice
-- makes no call over the budget, and charges a call without usage its reservation
+- doesn't make a call over the budget, and charges a call without usage its reservation
 - settles a failed call to its reservation, and passes its error on
 - keeps a trace's cost from usage apart from its estimated cost
 - counts only model spans, so a trace without them costs nothing

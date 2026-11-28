@@ -115,9 +115,9 @@ Stuck? The hints go from where the course teaches this, to the approach, to a de
 <details>
 <summary>Hint 1: where the course teaches it</summary>
 
-- [Retrieval evals](https://atomicly.dev/lessons/ai-retrieval-evals): in section 2, *Three metrics, three questions*, the lesson computes the three metrics in SQL. The end of that section explains why questions with no answer are left out.
-- [LLM-as-a-judge](https://atomicly.dev/lessons/ai-answer-evals): section 1, *Check what code can check first*, and section 2, *A model grader is untrusted input*.
-- [Evals](https://atomicly.dev/lessons/ai-first-eval): section 5, *Compare the failures, not the totals*.
+- [Retrieval evals](https://atomicly.dev/lessons/ai-retrieval-evals): in *Three metrics, three questions*, the lesson computes the three metrics in SQL. The end of that section explains why questions with no answer are left out.
+- [LLM-as-a-judge](https://atomicly.dev/lessons/ai-answer-evals): *Check what code can check first* and *A model grader is untrusted input*.
+- [Evals](https://atomicly.dev/lessons/ai-first-eval): *Compare the failures, not the totals*.
 
 </details>
 

@@ -3,7 +3,7 @@
     "n": 1,
     "slug": "model-boundary",
     "title": "The model boundary",
-    "goal": "Read every model response once, where it enters your code, and turn it into a result with a status. Then turn the routing reply into checked data, so a cut-off, refused, or malformed reply never reaches the rest of the assistant, even when the schema is missing.",
+    "goal": "Read every model response in one place, where it enters your code, and turn it into a result with a status. Then turn the routing reply into checked data, so a cut-off, refused, or malformed reply never reaches the rest of the assistant, even when the schema is missing.",
     "checks": [
       "reads each finish_reason as its status, with the text and the usage",
       "reads a refusal as refused, whatever its finish_reason",
@@ -100,7 +100,7 @@
     "n": 5,
     "slug": "refunds",
     "title": "Refunds",
-    "goal": "Let the model only propose refunds of the customer's orders, and pay only what a support agent approved: the same arguments, by the same agent, before the expiry, and only once, however many times it's approved. Every call in the replayed injection transcripts must fail.",
+    "goal": "Let the model only propose refunds of the customer's orders, and pay only what a support agent approved: the same arguments, by the same agent, before the expiry, and pay each proposal only once, however many times someone approves it. Every call in the replayed injection transcripts must fail.",
     "checks": [
       "stores a proposal and pays nothing",
       "proposes only the customer's own order, for 1 cent up to its total",
@@ -129,7 +129,7 @@
       "lets only the calls that fit reach the model when three arrive at once",
       "settles to the usage, or keeps the reservation when usage never arrives",
       "charges nothing more for a settle sent twice",
-      "makes no call over the budget, and charges a call without usage its reservation",
+      "doesn't make a call over the budget, and charges a call without usage its reservation",
       "settles a failed call to its reservation, and passes its error on",
       "keeps a trace's cost from usage apart from its estimated cost",
       "counts only model spans, so a trace without them costs nothing"
