@@ -8,9 +8,9 @@ Lessons: [Model API responses: what happens in a model call](https://atomicly.de
 
 Before the assistant can answer a customer, it routes the message. Is it a policy question, a question about an order, a refund request, or something else? The assistant asks the model with structured output, and gets back `{"category": "order", "orderId": 1042}`.
 
-The first version read `choices[0].message.content` and ran `JSON.parse` on it. Then a reply hit the token limit and came back cut off, still with a `200`, and the parse threw. Another reply was a refusal, with `finish_reason: "stop"` and no content at all. A third had a category the code doesn't have.
+The first version read `choices[0].message.content` and ran `JSON.parse` on it. Then a reply hit the token limit and came back cut off, still with a `200`, and the parse threw. Another reply was a refusal, with `finish_reason: "stop"` and no content at all. A third had a category that isn't in the code's list.
 
-So you'll read the response once, where it enters your code, and turn it into a result with a status. Every later step works with that result instead of the raw envelope. From here on, the project calls `model.complete(request)` and gets that result back.
+So you'll read the response in one place, where it enters your code, and turn it into a result with a status. Every later step works with that result instead of the raw envelope. From here on, the project calls `model.complete(request)` and gets that result back.
 
 ## What you build
 
@@ -92,7 +92,7 @@ Stuck? The hints go from where the course teaches this, to the approach, to a de
 <details>
 <summary>Hint 2: the approach</summary>
 
-- `readCompletion`: check for a refusal before you look at `finish_reason`, because `finish_reason` can't show one. Then map `finish_reason` to a status with a lookup table, and throw when it isn't in the table.
+- `readCompletion`: check for a refusal before you look at `finish_reason`, because `finish_reason` has no dedicated refusal value. Then map `finish_reason` to a status with a lookup table, and throw when it isn't in the table.
 - `readRoute`: return early for a status that isn't complete, and parse inside a `try`. Then check the parsed value the way you'd check a request body. Is it an object? Is its category one you know? Is its `orderId` an integer or `null`? Build the route from the two fields you checked. For anything that isn't a route, return `ok: false` with any reason you like.
 
 </details>

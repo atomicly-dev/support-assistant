@@ -101,7 +101,7 @@ test("charges nothing more for a settle sent twice", () => {
   assert.equal(budget.total, 9, `budget.total is ${show(budget.total)} cents after a settle of an id reserve never returned. It should stay 9.`);
 });
 
-test("makes no call over the budget, and charges a call without usage its reservation", async () => {
+test("doesn't make a call over the budget, and charges a call without usage its reservation", async () => {
   const budget = createBudget();
   reserve(budget, trial, 40); // a call of the trial user's is still running
   const model = fakeModel({ replies: [complete] });
